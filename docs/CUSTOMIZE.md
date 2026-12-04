@@ -514,13 +514,15 @@ Note that `posts` is also a collection, but it is a default collection created a
 
 You can create new projects by adding new Markdown files in the [\_projects](../_projects/) directory. The easiest way to do this is to copy an existing project and modify it.
 
+The project list sorts entries by `date` (newest first) and filters them using the `categories` and `tags` lists. Add a `date` in `YYYY-MM-DD` format and both lists to each project; use `[]` for an empty list. Optional `img` and `github` fields add a thumbnail and repository link.
+
 ## Adding some news
 
 You can add news in the about page by adding new Markdown files in the [\_news](../_news/) directory. There are currently two types of news: inline news and news with a link. News with a link take you to a new page while inline news are displayed directly in the about page. The easiest way to create yours is to copy an existing news and modify it.
 
 ## Adding Collections
 
-al-folio uses Jekyll [collections](https://jekyllrb.com/docs/collections/) to let you break up your work into categories. The starter comes with four default collections, all declared under `collections:` in [\_config.yml](../_config.yml): `news`, `projects`, `books`, and `teachings`. Items from the `news` collection are automatically displayed on the home page, items from the `projects` collection are displayed on a responsive grid on the projects page, items from the `books` collection are displayed on its own `bookshelf` page inside `submenus`, and items from the `teachings` collection are displayed as course pages (see [Creating a teachings collection](#creating-a-teachings-collection) below).
+al-folio uses Jekyll [collections](https://jekyllrb.com/docs/collections/) to let you break up your work into categories. The starter comes with four default collections, all declared under `collections:` in [\_config.yml](../_config.yml): `news`, `projects`, `books`, and `teachings`. Items from the `news` collection can be displayed on the home page, items from the `projects` collection are displayed on the projects page, items from the `books` collection are displayed on its own `bookshelf` page inside `submenus`, and items from the `teachings` collection are displayed as course pages (see [Creating a teachings collection](#creating-a-teachings-collection) below).
 
 You can easily create your own collections for any type of content—teaching materials, courses, apps, short stories, or whatever suits your needs.
 

@@ -5,6 +5,9 @@ description: with background image
 img: assets/img/12.jpg
 importance: 1
 category: work
+date: 2023-01-01
+categories: [work]
+tags: [research]
 related_publications: true
 ---
 

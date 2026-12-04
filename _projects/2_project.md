@@ -5,6 +5,9 @@ description: a project with a background image and giscus comments
 img: assets/img/3.jpg
 importance: 2
 category: work
+date: 2023-02-01
+categories: [work]
+tags: [design]
 giscus_comments: true
 ---
 

@@ -5,6 +5,9 @@ description: another project with an image 🎉
 img: assets/img/6.jpg
 importance: 4
 category: fun
+date: 2021-03-01
+categories: [fun]
+tags: [creative, design]
 ---
 
 Every project has a beautiful feature showcase page.

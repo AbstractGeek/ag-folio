@@ -5,6 +5,9 @@ description: a project with no image
 img:
 importance: 4
 category: fun
+date: 2022-03-01
+categories: [fun]
+tags: [creative]
 ---
 
 Every project has a beautiful feature showcase page.

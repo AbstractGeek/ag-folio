@@ -6,6 +6,9 @@ img: assets/img/7.jpg
 redirect: https://www.wikipedia.org/
 importance: 3
 category: work
+date: 2023-03-01
+categories: [work]
+tags: [research, design]
 ---
 
 Every project has a beautiful feature showcase page.
