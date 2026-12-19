@@ -1,0 +1,90 @@
+name: Deploy site to Cloudflare Workers
+
+on:
+  push:
+    branches:
+      - main
+      - preview
+    paths-ignore:
+      - ".github/**"
+      - "README.md"
+      - "LICENSE*"
+      - "CONTRIBUTING.md"
+      # Add this only if docs/ isn't part of your published site:
+      - "docs/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-deploy:
+    if: ${{ github.ref == 'refs/heads/main' || github.ref == 'refs/heads/preview' }}
+    # available images: https://github.com/actions/runner-images#available-images
+    runs-on: ubuntu-latest
+
+    steps:
+      # Checkout the repo
+      - name: Checkout 🛎️
+        uses: actions/checkout@v7
+
+      # Setup Ruby, Python, and Node.js
+      - name: Setup Ruby 💎
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+      - name: Setup Python 🐍
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: "pip" # caching pip dependencies
+      - name: Setup Node 🧰
+        uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+          cache: "npm"
+      - name: Install JS deps 📦
+        run: npm ci
+
+      ## activate giscus if required
+      # - name: Update _config.yml ⚙️
+      #   uses: fjogeleit/yaml-update-action@dffe9a5223d84653c13374032382f6bb5de8e5ef # v0.17.0
+      #   with:
+      #     commitChange: false
+      #     valueFile: "_config.yml"
+      #     propertyPath: "giscus.repo"
+      #     value: ${{ github.repository }}
+
+      # Install dependencies and build the site
+      - name: Install and Build 🔧
+        run: |
+          sudo apt-get update && sudo apt-get install -y imagemagick
+          pip3 install --upgrade nbconvert
+          export JEKYLL_ENV=production
+          if [ "${GITHUB_REF_NAME}" = "preview" ]; then
+            bundle exec jekyll build --config _config.yml,_config_preview.yml
+          else
+            bundle exec jekyll build
+          fi
+      - name: Purge unused CSS 🧹
+        run: |
+          npm install -g purgecss
+          purgecss -c purgecss.config.js
+
+      # Deploy to Cloudflare Workers
+      - name: Deploy production
+        if: github.ref == 'refs/heads/main'
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
+
+      - name: Deploy preview
+        if: github.ref == 'refs/heads/preview'
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: preview --name preview

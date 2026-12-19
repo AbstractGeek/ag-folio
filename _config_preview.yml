@@ -1,0 +1,3 @@
+# Preview overrides, merged after _config.yml by deploy-cloudflare.yml.
+url: ""
+baseurl: ""
